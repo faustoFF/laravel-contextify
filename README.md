@@ -39,8 +39,11 @@ Provides [`Contextify`](src/Facades/Contextify.php) facade compatible with Larav
 ## Requirements
 
 - PHP 8.0 or higher
-- Laravel 8.0 or higher
+- Laravel 9–13 (subject to the PHP requirements of each Laravel version)
 - Monolog 2.0 or higher
+
+CI tests Laravel 12.77.0 on PHP 8.2/8.3 and Laravel 13.46.0 on PHP 8.3.
+Older declared Laravel versions remain supported, but their EOL dependency graphs are not installed in CI.
 
 ## Installation
 
