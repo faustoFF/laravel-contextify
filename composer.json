@@ -21,17 +21,17 @@
     ],
     "require": {
         "php": "^8.0",
-        "illuminate/contracts": "^9.0|^10.0|^11.0|^12.0",
-        "illuminate/log": "^9.0|^10.0|^11.0|^12.0",
-        "illuminate/notifications": "^9.0|^10.0|^11.0|^12.0",
-        "illuminate/support": "^9.0|^10.0|^11.0|^12.0",
+        "illuminate/contracts": "^9.0|^10.0|^11.0|^12.0|^13.0",
+        "illuminate/log": "^9.0|^10.0|^11.0|^12.0|^13.0",
+        "illuminate/notifications": "^9.0|^10.0|^11.0|^12.0|^13.0",
+        "illuminate/support": "^9.0|^10.0|^11.0|^12.0|^13.0",
         "monolog/monolog": "^2.0|^3.0"
     },
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.0",
         "laravel-notification-channels/telegram": "*",
-        "phpunit/phpunit": "^9.6 || ^10.0 || ^11.0",
-        "orchestra/testbench": "^7.0 || ^8.0 || ^9.0 || ^10.0",
+        "phpunit/phpunit": "^9.6 || ^10.0 || ^11.0 || ^12.0",
+        "orchestra/testbench": "^7.0 || ^8.0 || ^9.0 || ^10.0 || ^11.0",
         "phpstan/phpstan": "^2.1"
     },
     "extra": {
@@ -49,12 +49,5 @@
     "suggest": {
         "ext-pcntl": "Allows to use Console Terminatable trait",
         "laravel-notification-channels/telegram": "Allows sending notifications to Telegram"
-    },
-    "config": {
-        "audit": {
-            "ignore": {
-                "PKSA-8qx3-n5y5-vvnd": "Support for old laravel versions"
-            }
-        }
     }
 }

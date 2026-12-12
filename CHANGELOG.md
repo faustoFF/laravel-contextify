@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- Laravel 13 support while retaining the existing PHP and Laravel version constraints.
+- Integration coverage for logging, exception reporting, notifications, and console traits on Laravel 12 and 13.
+
+### Changed
+
+- CI tests safe Laravel 12.77.0 and 13.46.0 dependency graphs, including PHP 8.3 and PHPUnit 12.
+- Removed the legacy security advisory exception; dependency resolution and audit use normal security blocking.
+
 ## [4.1.0] - 2025-12-16
 
 ### Added

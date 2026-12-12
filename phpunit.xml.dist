@@ -6,7 +6,7 @@
         </testsuite>
     </testsuites>
 
-    <!-- Coverage/source configuration is omitted for broad compatibility across PHPUnit 9-11 -->
+    <!-- Coverage/source configuration is omitted for broad compatibility across PHPUnit 9-12 -->
 
     <php>
         <ini name="error_reporting" value="-1"/>
