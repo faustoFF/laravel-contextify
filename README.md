@@ -309,6 +309,25 @@ return [
 
 Supports **mail** and **telegram** channels out of the box. Mail works immediately; Telegram requires the [laravel-notification-channels/telegram](https://github.com/laravel-notification-channels/telegram) package.
 
+Telegram technical notifications use plain text and a shared 4096 Unicode code point budget.
+Log titles, exception headers (including chained causes), and Extra context remain complete.
+Every PHP stack in the diagnostic Context, including strings nested in serializable data, keeps at most five
+frames: the first frame and the nearest four frames under Laravel's `app_path()`. If fewer application
+frames exist, the nearest remaining frames fill the selection. Original frame numbers and order remain;
+omitted frames are marked. Short stacks stay complete.
+
+Context is kept in full when it fits. Otherwise it is shown as a marked fragment rather than incomplete JSON.
+When the mandatory content and omission marker exhaust the budget, Context is omitted with a marker.
+Messages within the limit disable chunking; exceptional overflow enables `chunk(4096)` to preserve mandatory text.
+Notification properties, serialization, full mail output, and log records remain unchanged.
+
+**Telegram dependency compatibility:** older `laravel-notification-channels/telegram` 6.x/7.x releases have a
+Unicode/long-word chunking defect. Applications using those versions must apply the corrected UTF-8
+chunking algorithm (as in Telegram 8.0.0) locally before relying on exceptional overflow delivery.
+Contextify keeps the standard Telegram message/channel and does not patch dependencies automatically.
+Ordinary notifications that fit within the shared budget do not use that chunking path.
+
+
 ### Configuration
 
 Configure channels in `config/contextify.php`:

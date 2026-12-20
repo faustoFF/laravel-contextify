@@ -26,12 +26,12 @@ class Contextify
 
     public static function isEnabled(): bool
     {
-        return config('contextify.enabled', true);
+        return (bool) config('contextify.enabled', true);
     }
 
     public static function isNotificationsEnabled(): bool
     {
-        return config('contextify.notifications.enabled', true);
+        return (bool) config('contextify.notifications.enabled', true);
     }
 
     public function debug(string $message, mixed $context = []): static

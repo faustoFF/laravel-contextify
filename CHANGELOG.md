@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- Normalize enabled flags to booleans so empty configuration values do not break application bootstrap.
+
+### Changed
+
+- Telegram notifications always show at most five frames per stack trace, prioritizing application frames.
+- Preserve the full heading and extra context, fitting diagnostic context into one Unicode-safe message.
+- Split oversized mandatory content into messages; Telegram 6.x/7.x requires the documented application patch.
+
 ## [4.4.0] - 2026-02-28
 
 ### Added

@@ -32,4 +32,28 @@ class ContextifyTest extends TestCase
 
         $this->assertFalse(Contextify::isNotificationsEnabled());
     }
+    public function testFlagGettersPreserveConfigurationTruthiness(): void
+    {
+        $values = [
+            [false, false],
+            [0, false],
+            ['', false],
+            ['0', false],
+            [null, false],
+            [true, true],
+            [1, true],
+            ['false', true],
+        ];
+        $getters = [
+            'contextify.enabled' => 'isEnabled',
+            'contextify.notifications.enabled' => 'isNotificationsEnabled',
+        ];
+        foreach ($getters as $key => $method) {
+            foreach ($values as [$value, $expected]) {
+                $this->app['config']->set($key, $value);
+
+                $this->assertSame($expected, Contextify::$method());
+            }
+        }
+    }
 }

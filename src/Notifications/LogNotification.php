@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Faustoff\Contextify\Notifications;
 
 use Illuminate\Notifications\Messages\MailMessage;
-use Illuminate\Support\Str;
 use NotificationChannels\Telegram\TelegramMessage;
 
 /**
@@ -39,29 +38,6 @@ class LogNotification extends AbstractNotification
 
     public function toTelegram(mixed $notifiable): TelegramMessage
     {
-        $sections = [];
-
-        $sections[] = strtoupper($this->level) . ': ' . Str::limit($this->message, 512);
-
-        if (!empty($this->context)) {
-            $sections[] = 'Context:';
-            $sections[] = $this->formatContext($this->context);
-        }
-
-        if (!empty($this->extraContext)) {
-            $sections[] = 'Extra context:';
-            $sections[] = $this->formatContext($this->extraContext);
-        }
-
-        return TelegramMessage::create()
-            ->content(implode(PHP_EOL . PHP_EOL, $sections))
-            ->options([
-                'parse_mode' => '',
-                'disable_web_page_preview' => true,
-            ])
-            // Works from laravel-notification-channels/telegram:^4.0.0 (requires Laravel 10+)
-            // https://github.com/laravel-notification-channels/telegram/releases/tag/4.0.0
-            // ->chunk(2048)
-        ;
+        return (new TelegramFormatter())->log($this->level, $this->message, $this->context, $this->extraContext);
     }
 }
