@@ -9,6 +9,8 @@ on:
 jobs:
   phpunit:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -53,7 +55,7 @@ jobs:
 
       - name: Get Composer cache directory
         id: composer-cache
-        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
 
       - name: Cache Composer packages
         uses: actions/cache@v4
@@ -98,6 +100,10 @@ jobs:
           fi
 
       - name: Install dependencies
+        env:
+          # Исключение только для проверки исторической совместимости; настройки пакета не меняются.
+          COMPOSER_POLICY_ADVISORIES_BLOCK: >-
+            ${{ contains(fromJSON('["9","10","11"]'), matrix.laravel) && '0' || '1' }}
         run: |
           composer update --prefer-dist --no-interaction --no-progress --ansi
 

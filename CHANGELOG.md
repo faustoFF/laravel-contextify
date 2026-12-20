@@ -6,6 +6,8 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- Allow historical dependencies only in Laravel 9–11 CI compatibility jobs, keeping advisory blocking for Laravel 12.
+
 - Normalize enabled flags to booleans so empty configuration values do not break application bootstrap.
 
 ### Changed

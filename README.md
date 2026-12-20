@@ -537,6 +537,10 @@ This package is open-sourced software licensed under the [MIT license](LICENSE).
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
+CI tests Laravel 9–11 compatibility in isolated jobs where Composer advisory blocking is disabled
+only for dependency installation. These historical dependency sets are for compatibility testing,
+not deployment. Laravel 12 jobs keep advisory blocking enabled. Package Composer settings are unchanged.
+
 ## Support
 
 For issues, questions, or contributions, please visit the [GitHub repository](https://github.com/faustoff/laravel-contextify).
