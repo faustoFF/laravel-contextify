@@ -155,17 +155,12 @@ class LogNotificationTest extends TestCase
         $this->assertStringNotContainsString('Extra context:', $text);
     }
 
-    public function testToTelegramLimitsMessageLength(): void
+    public function testToTelegramPreservesFullMessage(): void
     {
-        $longMessage = str_repeat('a', 1000);
-        $notification = new LogNotification('info', $longMessage);
+        $message = str_repeat('a', 1000);
+        $notification = new LogNotification('info', $message);
 
-        $telegramMessage = $notification->toTelegram(null);
-
-        $text = $telegramMessage->toArray()['text'];
-        $messagePart = explode(PHP_EOL . PHP_EOL, $text)[0];
-        // Str::limit() limits to 512 chars, plus level prefix
-        $this->assertLessThanOrEqual(530, strlen($messagePart));
+        $this->assertSame('INFO: ' . $message, $notification->toTelegram(null)->toArray()['text']);
     }
 
     public function testToTelegramSetsCorrectOptions(): void

@@ -7,7 +7,6 @@ namespace Faustoff\Contextify\Notifications;
 use Faustoff\Contextify\Exceptions\ExceptionNotificationFailedException;
 use Faustoff\Contextify\Facades\Contextify;
 use Illuminate\Notifications\Messages\MailMessage;
-use Illuminate\Support\Str;
 use NotificationChannels\Telegram\TelegramMessage;
 
 /**
@@ -39,25 +38,7 @@ class ExceptionNotification extends AbstractNotification
 
     public function toTelegram(mixed $notifiable): TelegramMessage
     {
-        $sections = [];
-
-        $sections[] = Str::limit($this->exception, 1024);
-
-        if (!empty($this->extraContext)) {
-            $sections[] = 'Extra context:';
-            $sections[] = $this->formatContext($this->extraContext);
-        }
-
-        return TelegramMessage::create()
-            ->content(implode(PHP_EOL . PHP_EOL, $sections))
-            ->options([
-                'parse_mode' => '',
-                'disable_web_page_preview' => true,
-            ])
-            // Works from laravel-notification-channels/telegram:^4.0.0 (requires Laravel 10+)
-            // https://github.com/laravel-notification-channels/telegram/releases/tag/4.0.0
-            // ->chunk(2048)
-        ;
+        return (new TelegramFormatter())->exception($this->exception, $this->extraContext);
     }
 
     /**

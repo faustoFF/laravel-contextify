@@ -113,20 +113,12 @@ class ExceptionNotificationTest extends TestCase
         $this->assertStringNotContainsString('Extra context:', $text);
     }
 
-    public function testToTelegramLimitsExceptionLength(): void
+    public function testToTelegramPreservesFullExceptionMessage(): void
     {
-        $longMessage = str_repeat('a', 2000);
-        $exception = new \RuntimeException($longMessage);
-        $notification = new ExceptionNotification($exception);
+        $message = str_repeat('a', 2000);
+        $notification = new ExceptionNotification(new \RuntimeException($message));
 
-        $telegramMessage = $notification->toTelegram(null);
-
-        $text = $telegramMessage->toArray()['text'];
-        $exceptionPart = explode(PHP_EOL . PHP_EOL, $text)[0];
-        
-        // Str::limit() limits to 1024 chars, plus "Exception: " prefix
-        // Should be <= 1024 + strlen('Exception: ') = 1035, but Str::limit may add "..."
-        $this->assertLessThanOrEqual(1038, strlen($exceptionPart));
+        $this->assertStringContainsString($message, $notification->toTelegram(null)->toArray()['text']);
     }
 
     public function testToTelegramChunksLongMessages(): void
